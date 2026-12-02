@@ -1,0 +1,246 @@
+/* ==========================================================================
+   ABERTURA (coluna lateral)
+   Coluna fixa à esquerda.
+   ========================================================================== */
+
+.layout {
+  display: grid;
+  grid-template-columns: 340px minmax(0, 1fr);
+  max-width: 1360px;
+  margin: 0 auto;
+}
+
+.lateral {
+  position: sticky;
+  top: 0;
+  align-self: start;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  height: 100vh;
+  padding: 28px 22px 20px 28px;
+  overflow-y: auto;
+  border-right: 1px solid var(--linha);
+
+  /* Indicadores de rolagem: um brilho laranja aparece no topo ou na base
+     somente quando ainda há conteúdo escondido naquele lado */
+  background-color: var(--vazio);
+  background-image:
+    linear-gradient(var(--vazio) 30%, rgba(8, 6, 15, 0)),
+    linear-gradient(rgba(8, 6, 15, 0), var(--vazio) 70%),
+    radial-gradient(farthest-side at 50% 0, rgba(255, 91, 31, 0.45), transparent),
+    radial-gradient(farthest-side at 50% 100%, rgba(255, 91, 31, 0.45), transparent);
+  background-position: center top, center bottom, center top, center bottom;
+  background-repeat: no-repeat;
+  background-size: 100% 44px, 100% 44px, 100% 14px, 100% 14px;
+  background-attachment: local, local, scroll, scroll;
+
+  /* Barra de rolagem própria, fina e visível, colada na borda da coluna */
+  scrollbar-width: thin;
+  scrollbar-color: var(--dende) var(--painel);
+}
+
+.lateral::-webkit-scrollbar { width: 8px; }
+.lateral::-webkit-scrollbar-track { background: var(--painel); }
+.lateral::-webkit-scrollbar-thumb { background: var(--dende); border: 0; }
+.lateral::-webkit-scrollbar-thumb:hover { background: var(--violeta); }
+
+.lateral:focus { outline: none; }
+
+
+/* ----- Foto ----- */
+
+.moldura {
+  --corte: 22px;
+  width: 150px;
+  margin-bottom: 6px;
+  padding: 3px;
+  background: linear-gradient(135deg, var(--dende), var(--violeta));
+  clip-path: var(--chanfro);
+  filter: drop-shadow(0 0 18px rgba(255, 91, 31, 0.3));
+}
+
+.botao-foto {
+  --corte: 20px;
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0;
+  background: var(--vazio);
+  border: 0;
+  line-height: 0;
+  cursor: zoom-in;
+  clip-path: var(--chanfro);
+}
+
+.foto-perfil {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1 / 1.08;
+  object-fit: cover;
+  object-position: top;
+}
+
+.botao-foto::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(to top, rgba(164, 123, 255, 0.25), transparent 40%)
+}
+
+
+/* ----- Nome, cargo e status ----- */
+
+.nome {
+  position: relative;
+  margin: 0;
+  font-size: 42px;
+  font-weight: 700;
+  line-height: 0.95;
+  text-transform: uppercase;
+  color: #fff;
+}
+
+/* Cópias coloridas usadas só no efeito de falha do nome */
+.nome::before,
+.nome::after {
+  content: attr(data-text);
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.nome::before { color: var(--violeta); }
+.nome::after { color: var(--dende); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .nome::before { animation: falha 7s steps(1) 0.6s infinite; }
+  .nome::after { animation: falha 7s steps(1) 0.6s infinite reverse; }
+}
+
+@keyframes falha {
+  0%   { opacity: 1; transform: translate(-5px, 0); clip-path: inset(8% 0 62% 0); }
+  1.5% { opacity: 1; transform: translate(5px, 0);  clip-path: inset(58% 0 18% 0); }
+  3%   { opacity: 1; transform: translate(-3px, 0); clip-path: inset(30% 0 42% 0); }
+  4.5% { opacity: 1; transform: translate(4px, 0);  clip-path: inset(80% 0 2% 0); }
+  6%   { opacity: 0; }
+  100% { opacity: 0; }
+}
+
+.cargo {
+  align-self: flex-start;
+  margin: 8px 0 0;
+  padding: 5px 24px 5px 12px;
+  color: #000;
+  background: var(--dende);
+  font-family: var(--fonte-titulo);
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.25;
+  clip-path: polygon(0 0, 100% 0, calc(100% - 12px) 100%, 0 100%);
+}
+
+.foco { margin: 0; color: var(--suave); font-size: 19px; line-height: 1.3; }
+
+.heroi-status {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 4px 0 0;
+  color: var(--violeta);
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.ponto {
+  flex-shrink: 0;
+  width: 10px;
+  height: 10px;
+  background: var(--violeta);
+  box-shadow: 0 0 10px var(--violeta);
+}
+
+
+/* ----- Menu vertical ----- */
+
+.barra { margin-top: 10px; }
+
+.barra-links {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.barra-links a {
+  display: block;
+  padding: 7px 0 7px 16px;
+  color: var(--texto);
+  border-left: 2px solid var(--linha);
+  font-size: 17px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: color 0.15s, border-color 0.15s, padding-left 0.2s;
+}
+
+.barra-links a:hover { color: var(--dende); }
+
+.barra-links a[aria-current="true"] {
+  padding-left: 24px;
+  color: var(--dende);
+  border-left-color: var(--dende);
+}
+
+
+/* ----- Botão de baixar o currículo ----- */
+
+.botao-curriculo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 14px;
+  padding: 10px 18px;
+}
+
+.botao-curriculo svg {
+  flex-shrink: 0;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+
+/* ----- Ícones de GitHub e LinkedIn ----- */
+
+.barra-redes {
+  display: flex;
+  gap: 6px;
+  margin: auto 0 0;
+  padding: 12px 0 0;
+  list-style: none;
+}
+
+.barra-redes a {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  color: var(--texto);
+  border: 1px solid var(--linha);
+  transition: color 0.15s, border-color 0.15s, background-color 0.15s;
+}
+
+.barra-redes a:hover {
+  color: #000;
+  background: var(--dende);
+  border-color: var(--dende);
+}
+
+.barra-redes svg { width: 20px; height: 20px; fill: currentColor; }

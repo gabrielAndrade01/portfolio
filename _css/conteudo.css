@@ -1,0 +1,220 @@
+/* ==========================================================================
+   CONTEÚDO
+   ========================================================================== */
+
+.conteudo-principal { padding: 0 clamp(20px, 5vw, 72px); }
+
+.secao { padding: 88px 0 24px; border-top: 1px solid var(--linha); }
+.secao:first-child { padding-top: 56px; border-top: 0; }
+
+
+/* Títulos grandes só de contorno */
+.secao h2 {
+  margin: 0 0 32px;
+  color: transparent;
+  -webkit-text-stroke: 2px var(--violeta);
+  font-size: clamp(30px, 5.2vw, 66px);
+  font-weight: 700;
+  line-height: 0.95;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+}
+
+.secao h2::after {
+  content: "";
+  display: block;
+  width: 72px;
+  height: 6px;
+  margin-top: 18px;
+  background: var(--dende);
+}
+
+.secao p { max-width: 70ch; }
+
+
+/* Foco profissional */
+.destaque-visual { margin: 0 0 28px; }
+
+.destaque-visual p {
+  max-width: 28em;
+  margin: 0;
+  color: #fff;
+  font-family: var(--fonte-titulo);
+  font-size: clamp(21px, 2.6vw, 30px);
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.destaque-visual strong { color: var(--dende); }
+
+
+/* ----- Conhecimentos ----- */
+
+.grupo-habilidades { margin: 44px 0 16px; color: var(--violeta); font-size: 20px; }
+
+.areas {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 32px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.area {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-top: 18px;
+  border-top: 3px solid var(--dende);
+}
+
+.area-icone { color: var(--dende); }
+
+.area-icone svg {
+  width: 34px;
+  height: 34px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.area-titulo { margin: 4px 0 0; color: #fff; font-size: 22px; }
+.area-descricao { margin: 0; color: var(--suave); font-size: 18px; line-height: 1.4; }
+
+.area-tecnologias {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: auto 0 0;
+  padding: 8px 0 0;
+  list-style: none;
+}
+
+.area-tecnologias li {
+  padding: 1px 10px;
+  color: var(--violeta);
+  border: 1px solid var(--violeta);
+  font-size: 16px;
+  font-weight: 600;
+}
+
+/* Habilidades */
+.habilidades { display: block; margin: 0; padding: 0; list-style: none; }
+
+.habilidade {
+  display: grid;
+  grid-template-columns: 48px 1fr auto;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 10px;
+  border-bottom: 1px solid var(--linha);
+}
+
+.habilidade:first-child { border-top: 1px solid var(--linha); }
+
+/* O logo fica sobre um fundo claro para continuar legível */
+.habilidade-icone {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  background: #EDEDF5;
+  clip-path: polygon(0 0, calc(100% - 9px) 0, 100% 9px, 100% 100%, 0 100%);
+}
+
+.habilidade-icone img { width: 30px; height: 30px; }
+
+.habilidade-texto { min-width: 0; }
+.habilidade-nome { display: block; color: #fff; font-family: var(--fonte-titulo); font-size: 19px; }
+.habilidade-descricao { margin: 2px 0 0; color: var(--suave); font-size: 17px; line-height: 1.35; }
+
+
+/* Nível: data-nivel (1 a 3) */
+.habilidade-nivel {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--violeta);
+  font-family: var(--fonte-titulo);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.habilidade-nivel::before {
+  content: "";
+  width: 57px;
+  height: 8px;
+  background: linear-gradient(to right, var(--violeta) calc(var(--nivel) * 19px), #3a3160 0);
+  -webkit-mask-image: repeating-linear-gradient(to right, #000 0 16px, transparent 16px 19px);
+  mask-image: repeating-linear-gradient(to right, #000 0 16px, transparent 16px 19px);
+}
+
+.habilidade-nivel[data-nivel="1"] { --nivel: 1; }
+.habilidade-nivel[data-nivel="2"] { --nivel: 2; }
+.habilidade-nivel[data-nivel="3"] { --nivel: 3; }
+
+.chamada-conhecimentos { margin: 36px 0 0; font-weight: 600; }
+
+
+/* ----- Hover (áreas e habilidades) ----- */
+
+@media (hover: hover) {
+  .area:hover .area-titulo,
+  .habilidade:hover .habilidade-nome { color: var(--dende); }
+
+  .habilidade:hover { background: rgba(164, 123, 255, 0.08); border-bottom-color: var(--violeta); }
+}
+
+/* Cresce um pouco, de forma suave, e dispara um glitch rápido. */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .area,
+  .habilidade {
+    position: relative;
+    transform-origin: left center;
+    transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1), background-color 0.15s, border-color 0.15s;
+  }
+
+  .area:hover,
+  .habilidade:hover {
+    z-index: 1;
+    transform: scale(1.03);
+  }
+
+  /* Camada colorida que aparece em faixas durante o glitch */
+  .area::before,
+  .habilidade::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    pointer-events: none;
+    background: linear-gradient(90deg, rgba(164, 123, 255, 0.35), rgba(255, 91, 31, 0.35));
+    mix-blend-mode: screen;
+  }
+
+  .area:hover::before,
+  .habilidade:hover::before { animation: glitch-cartao 0.4s steps(1) 1; }
+
+  .area:hover .area-titulo,
+  .habilidade:hover .habilidade-nome { animation: glitch-texto 0.4s steps(1) 1; }
+}
+
+@keyframes glitch-cartao {
+  0%   { opacity: 1; transform: translateX(-4px); clip-path: inset(10% 0 70% 0); }
+  20%  { opacity: 1; transform: translateX(4px);  clip-path: inset(60% 0 15% 0); }
+  40%  { opacity: 1; transform: translateX(-3px); clip-path: inset(35% 0 45% 0); }
+  60%  { opacity: 1; transform: translateX(3px);  clip-path: inset(80% 0 0 0); }
+  80%  { opacity: 1; transform: translateX(-2px); clip-path: inset(0 0 85% 0); }
+  100% { opacity: 0; transform: none; }
+}
+
+@keyframes glitch-texto {
+  0%   { transform: translateX(-2px); text-shadow: -2px 0 var(--violeta), 2px 0 var(--dende); }
+  25%  { transform: translateX(2px);  text-shadow: 2px 0 var(--violeta), -2px 0 var(--dende); }
+  50%  { transform: translateX(-1px); text-shadow: -1px 0 var(--violeta), 1px 0 var(--dende); }
+  75%  { transform: translateX(1px);  text-shadow: 1px 0 var(--violeta), -1px 0 var(--dende); }
+  100% { transform: none; text-shadow: none; }
+}

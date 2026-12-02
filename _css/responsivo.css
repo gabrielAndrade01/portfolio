@@ -1,0 +1,57 @@
+/* ==========================================================================
+   RESPONSIVO
+   Ajustes para telas menores e para quem reduz animações. Carregue por último.
+   ========================================================================== */
+
+/* Abaixo de 900px a coluna lateral vira o topo da página */
+@media (max-width: 900px) {
+  .layout { display: block; }
+
+  .lateral {
+    position: static;
+    height: auto;
+    padding: 28px 20px 18px;
+    overflow: visible;
+    background: none;
+    border-right: 0;
+    border-bottom: 1px solid var(--linha);
+  }
+
+  .moldura { width: 150px; }
+  .nome { font-size: clamp(36px, 10vw, 54px); }
+
+  /* Menu em linha, com rolagem horizontal se não couber */
+  .barra-links { flex-direction: row; overflow-x: auto; }
+
+  .barra-links a {
+    padding: 10px 14px;
+    white-space: nowrap;
+    border-left: 0;
+    border-bottom: 2px solid var(--linha);
+  }
+
+  .barra-links a[aria-current="true"] { padding-left: 14px; border-bottom-color: var(--dende); }
+
+  .barra-redes { margin-top: 0; }
+  .secao { padding-top: 64px; }
+}
+
+@media (max-width: 640px) {
+  body { font-size: 18px; }
+
+  /* Projetos: título em cima, detalhes embaixo */
+  .card { grid-template-columns: 1fr; }
+  .card h3 { grid-row: auto; margin-bottom: 8px; }
+  .card > :not(h3) { grid-column: 1; }
+
+  /* Habilidades: nível desce para baixo do texto */
+  .habilidade { grid-template-columns: 48px 1fr; }
+  .habilidade-nivel { grid-column: 2; }
+
+  .botao { width: 100%; }
+  .botao-filtro { width: auto; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+}

@@ -1,0 +1,70 @@
+/* ==========================================================================
+   PROJETOS
+   Filtro por categoria e cards (gerados pelo JavaScript).
+   ========================================================================== */
+
+.filtro-projetos {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 24px;
+}
+
+.rotulo-filtro { font-weight: 600; color: var(--suave); }
+
+.botao-filtro {
+  padding: 6px 18px;
+  color: var(--dende);
+  background: transparent;
+  border: 2px solid var(--dende);
+  font-family: var(--fonte-titulo);
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.15s, color 0.15s;
+}
+
+.botao-filtro:hover { background: rgba(255, 91, 31, 0.12); }
+
+.botao-filtro[aria-pressed="true"] { color: #000; background: var(--dende); }
+.botao-filtro[aria-pressed="true"]::before { content: "\2713  "; }
+
+#status { min-height: 1.6em; margin: 14px 0 0; color: var(--violeta); font-weight: 600; }
+
+/* Cada projeto é uma linha: título à esquerda, detalhes à direita */
+.cards { margin-top: 16px; }
+
+.card {
+  display: grid;
+  grid-template-columns: minmax(150px, 0.8fr) 2fr;
+  column-gap: 32px;
+  align-content: start;
+  padding: 28px 0;
+  border-top: 1px solid var(--linha);
+}
+
+.card:last-child { border-bottom: 1px solid var(--linha); }
+
+.card h3 {
+  grid-column: 1;
+  grid-row: 1 / span 4;
+  margin: 0;
+  font-size: 26px;
+  color: #fff;
+}
+
+.card > :not(h3) { grid-column: 2; margin: 0; }
+.card .botao { margin-top: 14px; }
+
+.tecnologias { margin-top: 8px !important; font-size: 17px; color: var(--suave); }
+.tecnologias strong { color: var(--violeta); }
+
+.sem-resultados {
+  margin-top: 20px;
+  padding: 22px;
+  text-align: center;
+  border: 2px dashed var(--linha);
+}
+
+.sem-resultados .botao { align-self: center; }

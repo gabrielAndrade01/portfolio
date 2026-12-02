@@ -1,0 +1,107 @@
+/* ==========================================================================
+   RODAPÉ E EXTRAS
+   Rodapé e botão de voltar ao topo.
+   ========================================================================== */
+
+.rodape {
+  padding: 40px 0 28px;
+  text-align: center;
+  font-size: 16px;
+  color: var(--suave);
+  background: var(--vazio);
+  border-top: 1px solid var(--linha);
+  position: relative;
+}
+
+/* Faixa de aviso amarela e preta no topo do rodapé */
+.rodape::before {
+  content: "";
+  position: absolute;
+  top: -1px;
+  left: 0;
+  right: 0;
+  height: 8px;
+  background: repeating-linear-gradient(-45deg, var(--dende) 0 12px, #000 12px 24px);
+}
+
+.rodape p { margin: 4px 0; }
+
+.dialogo-foto {
+  max-width: 92vw;
+  max-height: 92vh;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  overflow: visible;
+}
+
+.dialogo-foto::backdrop { background: rgba(0, 0, 0, 0.88); }
+
+.area-foto-ampliada { line-height: 0; }
+
+.foto-ampliada {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: min(92vw, 560px);
+  max-height: 85vh;
+  object-fit: contain;
+  border: 3px solid var(--dende);
+}
+
+.fechar-foto {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  color: #000;
+  background: var(--dende);
+  border: 0;
+  cursor: pointer;
+}
+
+.fechar-foto:hover { background: var(--violeta); }
+
+.fechar-foto svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+}
+
+html:has(.dialogo-foto[open]) { overflow: hidden; }
+
+.voltar-ao-topo {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 60;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  color: #000;
+  background: var(--dende);
+  border: 0;
+  cursor: pointer;
+  clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px));
+  transition: opacity 0.2s, visibility 0.2s, background-color 0.15s;
+}
+
+.voltar-ao-topo:hover { background: var(--violeta); }
+.voltar-ao-topo[data-visivel="false"] { opacity: 0; visibility: hidden; }
+
+.voltar-ao-topo svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
